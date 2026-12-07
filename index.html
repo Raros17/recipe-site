@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="내가 자주 먹는 요리와 레시피를 한곳에 모아두는 나만의 레시피 노트."
+    />
+    <title>한 끼 노트 — 나만의 레시피</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="한 끼 노트 홈">
+        <span class="brand-mark" aria-hidden="true">h.</span>
+        <span>한 끼 노트</span>
+      </a>
+      <button class="button button-dark" id="open-form" type="button">
+        <span aria-hidden="true">＋</span> 레시피 추가
+      </button>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> MY LITTLE RECIPE BOOK</p>
+        <h1 id="page-title">자주 먹는 맛,<br /><span>여기에 모아두기.</span></h1>
+        <p class="intro-copy">
+          오늘 뭐 먹을지 고민될 때 꺼내 보는<br class="mobile-break" />
+          나만의 레시피 노트예요.
+        </p>
+      </section>
+
+      <section class="recipe-section" aria-label="내 레시피">
+        <div class="section-heading">
+          <div>
+            <h2>내 레시피 <span class="recipe-count" id="recipe-count">0</span></h2>
+            <p class="section-subtitle">한 장씩 모아가는 나의 맛 기록</p>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">레시피 검색</span>
+            <input id="search-input" type="search" placeholder="요리 이름 검색" />
+          </label>
+        </div>
+
+        <div class="filters" id="category-filters" aria-label="카테고리 필터"></div>
+        <div class="recipe-grid" id="recipe-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span class="footer-mark" aria-hidden="true">h.</span>
+      <span>나를 위한 맛있는 기록</span>
+    </footer>
+
+    <dialog class="recipe-dialog" id="recipe-dialog">
+      <form class="recipe-form" id="recipe-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">A NEW FAVORITE</p>
+            <h2 id="form-title">레시피 추가하기</h2>
+          </div>
+          <button class="icon-button" id="close-form" type="button" aria-label="닫기">×</button>
+        </div>
+        <input id="recipe-id" type="hidden" />
+        <label class="field">
+          <span>요리 이름 <b>*</b></span>
+          <input id="recipe-name" name="name" maxlength="50" placeholder="예: 엄마표 김치볶음밥" required />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>카테고리</span>
+            <select id="recipe-category" name="category">
+              <option>한식</option>
+              <option>양식</option>
+              <option>일식</option>
+              <option>중식</option>
+              <option>간식</option>
+              <option>기타</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>걸리는 시간</span>
+            <input id="recipe-time" name="time" maxlength="20" placeholder="예: 20분" />
+          </label>
+        </div>
+        <label class="field">
+          <span>사진 주소</span>
+          <input id="recipe-image" name="image" type="url" placeholder="https://..." />
+          <small>온라인 이미지 주소를 붙여넣어 주세요.</small>
+        </label>
+        <label class="field">
+          <span>재료</span>
+          <textarea id="recipe-ingredients" name="ingredients" rows="3" placeholder="재료를 쉼표로 구분해 적어주세요."></textarea>
+        </label>
+        <label class="field">
+          <span>만드는 법</span>
+          <textarea id="recipe-steps" name="steps" rows="4" placeholder="나중에 봐도 알 수 있게 차근차근 적어주세요."></textarea>
+        </label>
+        <div class="form-actions">
+          <button class="button button-light" id="cancel-form" type="button">취소</button>
+          <button class="button button-dark" type="submit">저장하기 <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="detail-dialog" id="detail-dialog">
+      <article id="recipe-detail"></article>
+    </dialog>
+  </body>
+</html>
