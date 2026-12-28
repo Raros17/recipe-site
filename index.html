@@ -15,6 +15,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -23,12 +25,21 @@
         <span class="brand-mark" aria-hidden="true">h.</span>
         <span>한 끼 노트</span>
       </a>
-      <button class="button button-dark" id="open-form" type="button">
-        <span aria-hidden="true">＋</span> 레시피 추가
-      </button>
+      <div class="topbar-actions">
+        <span class="account-label" id="account-label" hidden></span>
+        <button class="button button-light basket-nav" id="open-basket" type="button" aria-label="요리 바구니 열기">
+          바구니 <span class="basket-count" id="basket-count">0</span>
+        </button>
+        <button class="button button-light" id="auth-open" type="button">로그인</button>
+        <button class="button button-light" id="sign-out" type="button" hidden>로그아웃</button>
+        <button class="button button-dark" id="open-form" type="button">
+          <span aria-hidden="true">＋</span> 레시피 추가
+        </button>
+      </div>
     </header>
 
     <main>
+      <p class="app-status" id="app-status" role="status" aria-live="polite"></p>
       <section class="intro" aria-labelledby="page-title">
         <p class="eyebrow"><span class="eyebrow-dot"></span> MY LITTLE RECIPE BOOK</p>
         <h1 id="page-title">자주 먹는 맛,<br /><span>여기에 모아두기.</span></h1>
@@ -52,7 +63,56 @@
         </div>
 
         <div class="filters" id="category-filters" aria-label="카테고리 필터"></div>
+        <div class="explore-controls">
+          <div class="browse-selects">
+            <label>
+              <span class="visually-hidden">정렬</span>
+              <select id="sort-select" class="control-select">
+                <option value="newest">최근 등록순</option>
+                <option value="recent-cooked">최근 해먹은 순</option>
+                <option value="most-cooked">많이 해먹은 순</option>
+                <option value="never-cooked">한 번도 안 해먹은 레시피</option>
+              </select>
+            </label>
+            <button class="filter-chip" id="bookmark-filter" type="button" aria-pressed="false">★ 북마크</button>
+            <button class="filter-chip" id="basket-filter" type="button" aria-pressed="false">바구니</button>
+          </div>
+          <button class="reset-button" id="reset-filters" type="button">필터 초기화</button>
+        </div>
+        <div class="ingredient-filter" id="ingredient-filter">
+          <div class="ingredient-filter-heading">
+            <strong>재료로 찾기</strong>
+            <div class="ingredient-mode" aria-label="재료 포함 조건">
+              <button type="button" class="mode-button active" data-ingredient-mode="all" aria-pressed="true">모두 포함</button>
+              <button type="button" class="mode-button" data-ingredient-mode="any" aria-pressed="false">하나 이상</button>
+            </div>
+          </div>
+          <div class="ingredient-chips" id="ingredient-chips"></div>
+        </div>
         <div class="recipe-grid" id="recipe-grid"></div>
+      </section>
+
+      <section class="basket-page" id="basket-page" aria-label="요리 바구니" hidden>
+        <div class="section-heading basket-heading">
+          <div>
+            <h2>요리 바구니 <span class="recipe-count" id="basket-count-heading">0</span></h2>
+            <p class="section-subtitle">담아둔 요리의 재료를 한눈에 정리해요</p>
+          </div>
+          <div class="basket-heading-actions">
+            <button class="button button-light" id="clear-basket" type="button">전체 비우기</button>
+            <button class="button button-light" id="close-basket" type="button">레시피로 돌아가기</button>
+          </div>
+        </div>
+        <div class="basket-layout">
+          <div class="basket-recipes" id="basket-recipes"></div>
+          <aside class="shopping-list" aria-labelledby="shopping-list-title">
+            <div class="shopping-title-row">
+              <h3 id="shopping-list-title">장보기 목록</h3>
+              <button class="reset-button" id="clear-checks" type="button">체크 해제</button>
+            </div>
+            <div id="shopping-items"></div>
+          </aside>
+        </div>
       </section>
     </main>
 
@@ -93,9 +153,14 @@
           </label>
         </div>
         <label class="field">
-          <span>사진 주소</span>
+          <span>사진 주소 (선택)</span>
           <input id="recipe-image" name="image" type="url" placeholder="https://..." />
-          <small>온라인 이미지 주소를 붙여넣어 주세요.</small>
+          <small>온라인 이미지 주소를 붙여넣거나, 아래에서 사진을 선택하세요.</small>
+        </label>
+        <label class="field">
+          <span>사진 파일 업로드</span>
+          <input id="recipe-image-file" name="image-file" type="file" accept="image/jpeg,image/png,image/webp" />
+          <small id="image-upload-help">JPG, PNG, WebP 이미지 (최대 8MB)</small>
         </label>
         <label class="field">
           <span>재료</span>
@@ -108,6 +173,31 @@
         <div class="form-actions">
           <button class="button button-light" id="cancel-form" type="button">취소</button>
           <button class="button button-dark" type="submit">저장하기 <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="recipe-dialog auth-dialog" id="auth-dialog">
+      <form class="recipe-form" id="auth-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">YOUR RECIPE CLOUD</p>
+            <h2 id="auth-title">로그인</h2>
+          </div>
+          <button class="icon-button" id="close-auth" type="button" aria-label="닫기">×</button>
+        </div>
+        <label class="field">
+          <span>이메일</span>
+          <input id="auth-email" type="email" autocomplete="email" required />
+        </label>
+        <label class="field">
+          <span>비밀번호</span>
+          <input id="auth-password" type="password" minlength="6" autocomplete="current-password" required />
+          <small id="auth-message" aria-live="polite"></small>
+        </label>
+        <div class="form-actions auth-actions">
+          <button class="button button-light" id="auth-mode-toggle" type="button">처음이신가요? 가입하기</button>
+          <button class="button button-dark" id="auth-submit" type="submit">로그인</button>
         </div>
       </form>
     </dialog>

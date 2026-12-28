@@ -15,9 +15,40 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   min-width: 320px;
   margin: 0;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.account-label {
+  max-width: 180px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-status {
+  min-height: 18px;
+  margin: 12px 0 -30px;
+  color: #77756e;
+  font-size: 11px;
+  text-align: center;
+}
+
+.app-status.error {
+  color: #b94d35;
 }
 
 button,
@@ -485,6 +516,24 @@ footer {
   margin-top: 22px;
 }
 
+.auth-actions {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.auth-actions button:first-child {
+  padding: 0;
+  background: transparent;
+  color: #77756e;
+  font-size: 11px;
+}
+
+.auth-actions button:disabled,
+.form-actions button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
 .detail-content {
   padding: 28px;
 }
@@ -545,6 +594,350 @@ footer {
   margin-top: 24px;
 }
 
+.basket-count {
+  min-width: 18px;
+  height: 18px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+}
+
+.explore-controls,
+.ingredient-filter-heading,
+.basket-heading,
+.basket-heading-actions,
+.shopping-title-row,
+.cook-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.explore-controls {
+  margin: 0 0 14px;
+}
+
+.browse-selects {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.control-select,
+.field input,
+.field textarea,
+.field select {
+  min-height: 39px;
+}
+
+.control-select {
+  height: 39px;
+  padding: 0 34px 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: #68665e;
+  font-size: 12px;
+}
+
+.reset-button,
+.mode-button,
+.cook-log-actions button {
+  border: 0;
+  background: transparent;
+  color: #77756e;
+  font-size: 11px;
+}
+
+.reset-button:hover,
+.mode-button.active,
+.filter-chip.active {
+  color: var(--accent);
+}
+
+.ingredient-filter {
+  margin-bottom: 22px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.ingredient-filter-heading strong {
+  font-size: 12px;
+}
+
+.ingredient-mode {
+  display: flex;
+  gap: 4px;
+}
+
+.mode-button {
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+}
+
+.mode-button.active {
+  border-color: #dca28e;
+  background: #fff7f3;
+}
+
+.ingredient-chips {
+  display: flex;
+  gap: 6px;
+  margin-top: 11px;
+  overflow-x: auto;
+}
+
+.ingredient-chip {
+  flex: 0 0 auto;
+  min-height: 31px;
+  padding: 5px 10px;
+  border: 1px solid #ebe9e2;
+  border-radius: 99px;
+  background: #faf9f5;
+  color: #77756e;
+  font-size: 11px;
+}
+
+.ingredient-chip.active {
+  border-color: #8b9778;
+  background: #eef1e8;
+  color: #5d6d4f;
+}
+
+.card-actions {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: flex;
+  gap: 5px;
+}
+
+.card-action {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #77756e;
+  box-shadow: 0 3px 12px rgba(49, 45, 31, 0.08);
+  font-size: 17px;
+}
+
+.card-action.active {
+  background: var(--ink);
+  color: #fff;
+}
+
+.card-action.active.basket {
+  background: #71815f;
+}
+
+.cook-count {
+  color: #71815f;
+  font-weight: 700;
+}
+
+.personal-memo textarea,
+.cook-form textarea,
+.cook-form input {
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  resize: vertical;
+}
+
+.save-memo,
+.cook-form .button {
+  margin-top: 6px;
+}
+
+.cook-summary p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.cook-section {
+  padding: 18px;
+  border-radius: 9px;
+  background: #faf9f5;
+}
+
+.cook-form {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.cook-form label {
+  display: block;
+  color: #68665e;
+  font-size: 12px;
+}
+
+.basket-remove-option {
+  display: flex !important;
+  align-items: center;
+  gap: 7px;
+}
+
+.basket-remove-option input {
+  width: auto;
+  margin: 0;
+}
+
+.cook-log-list {
+  margin-top: 12px;
+}
+
+.cook-log-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.cook-log-row p {
+  margin: 5px 0 0;
+  color: #77756e;
+}
+
+.cook-log-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.cook-log-editor label {
+  display: block;
+  margin-bottom: 8px;
+  color: #68665e;
+  font-size: 11px;
+}
+
+.cook-log-editor input,
+.cook-log-editor textarea {
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.cook-log-actions {
+  display: flex;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+.cook-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cook-actions + .basket-remove-option {
+  margin-top: 10px;
+}
+
+.basket-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.basket-recipes,
+.shopping-list {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.basket-recipes {
+  padding: 8px 14px;
+}
+
+.basket-recipe {
+  display: grid;
+  grid-template-columns: 82px 1fr 34px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.basket-recipe:last-child {
+  border-bottom: 0;
+}
+
+.basket-recipe img {
+  width: 82px;
+  height: 58px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.basket-recipe h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+.basket-recipe p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.shopping-list {
+  align-self: start;
+  padding: 18px;
+}
+
+.shopping-list h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.shopping-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.shopping-item input:checked + span {
+  color: #aaa79e;
+  text-decoration: line-through;
+}
+
+.shopping-empty {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -593,6 +986,19 @@ footer {
     min-height: 38px;
     padding: 0 12px;
     font-size: 11px;
+  }
+
+  .topbar-actions {
+    gap: 5px;
+  }
+
+  .account-label {
+    display: none;
+  }
+
+  .app-status {
+    margin-bottom: -22px;
+    font-size: 10px;
   }
 
   h1 {
@@ -654,5 +1060,57 @@ footer {
 
   .field-row {
     gap: 9px;
+  }
+
+  .explore-controls,
+  .ingredient-filter-heading,
+  .cook-summary {
+    align-items: flex-start;
+  }
+
+  .basket-heading-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .explore-controls {
+    flex-direction: column;
+  }
+
+  .browse-selects {
+    width: 100%;
+  }
+
+  .control-select {
+    width: 150px;
+  }
+
+  .basket-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .basket-recipe {
+    grid-template-columns: 68px 1fr 34px;
+  }
+
+  .basket-recipe img {
+    width: 68px;
+  }
+
+  .basket-nav {
+    padding: 0 9px !important;
+  }
+
+  .detail-actions {
+    flex-wrap: wrap;
+  }
+
+  .detail-actions .button {
+    flex: 1 1 auto;
+  }
+
+  .auth-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
   }
 }
